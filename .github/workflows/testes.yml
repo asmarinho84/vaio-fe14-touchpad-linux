@@ -1,0 +1,15 @@
+name: testes
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: shellcheck instalar.sh tests/test_instalar.sh
+      - name: Identificador
+        run: python3 -m unittest tests/test_identificar.py
+      - name: Instalador (simulação)
+        run: sudo bash tests/test_instalar.sh

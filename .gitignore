@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.log
+*.yml.local
+toque*.yml
+relatorio*.txt
+*.sys
